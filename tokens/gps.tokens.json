@@ -99,10 +99,10 @@
   "font": {
     "$type": "fontFamily",
     "display": {
-      "$value": ["Archivo", "sans-serif"]
+      "$value": ["Geist", "sans-serif"]
     },
     "mono": {
-      "$value": ["Courier Prime", "monospace"]
+      "$value": ["IBM Plex Mono", "monospace"]
     },
     "serif": {
       "$value": ["Newsreader", "serif"]
