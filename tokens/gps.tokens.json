@@ -99,7 +99,7 @@
   "font": {
     "$type": "fontFamily",
     "display": {
-      "$value": ["Geist", "sans-serif"]
+      "$value": ["Cal Sans", "sans-serif"]
     },
     "mono": {
       "$value": ["IBM Plex Mono", "monospace"]
