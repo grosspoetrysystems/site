@@ -1,0 +1,12 @@
+# Publishes Writing as a Markdown corpus beside the Astro pages, at /corpus/.
+# Runs after the Astro build, which empties pages/dist first.
+spec = "0.2"
+name = "Gross Poetry Systems"
+description = "Control surfaces for uncertain machines: rigorous engineering and design for the probabilistic magic of intelligent systems. The writing here sketches, loosely, what that might look like."
+corpus = "pages/src/posts"
+output = "pages/dist/corpus"
+output_mode = "corpus"
+llms_name = "corpus-llms.txt"
+default_type = "article"
+ignore = ["_*.md", "**/_*"]
+ignore_drafts = true

@@ -48,6 +48,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^21.2.4
         version: 21.2.4
+      '@grosspoetrysystems/poolboy':
+        specifier: 0.5.0
+        version: 0.5.0
       '@shadcn/lint':
         specifier: ^0.2.1
         version: 0.2.1
@@ -878,6 +881,41 @@ packages:
 
   '@fontsource/newsreader@5.3.0':
     resolution: {integrity: sha512-AFR6ZKY89GNL+9qBI2P2+66NhD5bhOj/v6fsLnFYLM4E0JnMB1yKb+Ro8cA64i1hwAWoBfTq5CHJGWH1toLDkw==}
+
+  '@grosspoetrysystems/poolboy-darwin-arm64@0.5.0':
+    resolution: {integrity: sha512-xw0GP9tU3AibVyVUd5ue7dw8IArnaHJSWMIbozj4z/rSeh+aX5z+KHKXcEr6vkCAWjqDEvUpbIDYH2B0OiVsMg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@grosspoetrysystems/poolboy-darwin-x64@0.5.0':
+    resolution: {integrity: sha512-Y9YPK0gaBPuwX9W4MiTvfBXl04znx3G8+E3TQahD8/b3KLyinVIMEUFv1Z9op8aM88ORmeM8/2SZuYo8QOR0Rw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@grosspoetrysystems/poolboy-linux-arm64@0.5.0':
+    resolution: {integrity: sha512-dRKdduOw+dnbK1W4j1j3BdZSweb0e7EK2aoe1ANTpkvYAuHIudrisYUcriE6mbKVEj9NlJtcuopNzR0qgKQ9Uw==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@grosspoetrysystems/poolboy-linux-x64@0.5.0':
+    resolution: {integrity: sha512-OLhqE+Rj2L2hudYYuZHoLE6lxHZ4Mt1467tebxflbi3uE0geX8x4KAMFO0xgFh9cNhQB/f1QBUJg0SKLqZBsIA==}
+    cpu: [x64]
+    os: [linux]
+
+  '@grosspoetrysystems/poolboy-win32-arm64@0.5.0':
+    resolution: {integrity: sha512-SXW2bAE83DIi4/m/W/nvEtNkkzEfRIm1VXIh/r7Gl/1yMwS8JV4ARluc2x6vlljJLRN66Y2Zidpn9wsjS9/yxA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@grosspoetrysystems/poolboy-win32-x64@0.5.0':
+    resolution: {integrity: sha512-Hi7GzB79FYZnkWCSwj2SkSaKgsEQNKV4EBsNvTOBs4F6CWwr1dwbQlJM+Omwle1tah3PUjznCvX+o0dFYQf8+Q==}
+    cpu: [x64]
+    os: [win32]
+
+  '@grosspoetrysystems/poolboy@0.5.0':
+    resolution: {integrity: sha512-T1J1PVOlez3eJzjUTSufhPB8ttqEIZxb9QAcMtbqH2SQ7vrgPXe0g6UN/4ci1E2gQh3AwxIE95dfSFRRXq1nRg==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@hono/node-server@2.1.5':
     resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
@@ -5712,6 +5750,33 @@ snapshots:
   '@fontsource/courier-prime@5.3.0': {}
 
   '@fontsource/newsreader@5.3.0': {}
+
+  '@grosspoetrysystems/poolboy-darwin-arm64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy-darwin-x64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy-linux-arm64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy-linux-x64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy-win32-arm64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy-win32-x64@0.5.0':
+    optional: true
+
+  '@grosspoetrysystems/poolboy@0.5.0':
+    optionalDependencies:
+      '@grosspoetrysystems/poolboy-darwin-arm64': 0.5.0
+      '@grosspoetrysystems/poolboy-darwin-x64': 0.5.0
+      '@grosspoetrysystems/poolboy-linux-arm64': 0.5.0
+      '@grosspoetrysystems/poolboy-linux-x64': 0.5.0
+      '@grosspoetrysystems/poolboy-win32-arm64': 0.5.0
+      '@grosspoetrysystems/poolboy-win32-x64': 0.5.0
 
   '@hono/node-server@2.1.5(hono@4.13.13)':
     dependencies:

@@ -42,6 +42,7 @@ export const llmsTxt = () =>
     `- OpenAPI description: ${SITE}/openapi.json`,
     `- Writing: ${SITE}/writing/`,
     `- Writing (RSS): ${SITE}/writing/rss.xml`,
+    `- Writing as a Markdown corpus: ${SITE}/corpus/corpus-llms.txt (manifest: ${SITE}/corpus/graph.json, archive: ${SITE}/corpus/corpus.zip)`,
     "",
   ].join("\n");
 
