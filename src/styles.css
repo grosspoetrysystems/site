@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/800.css";
 @import "@fontsource/cal-sans/400.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/700.css";
@@ -37,7 +40,7 @@
   --font-display: var(--gps-font-display);
   --font-mono: var(--gps-font-mono);
   --font-serif: var(--gps-font-serif);
-  --font-sans: var(--gps-font-display);
+  --font-sans: var(--gps-font-sans);
   --text-body: var(--gps-text-body);
   --text-notes: clamp(
     var(--gps-text-notes-min),

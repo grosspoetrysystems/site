@@ -12,6 +12,7 @@ const config: KnipConfig = {
         "tailwindcss",
         "tw-animate-css",
         "shadcn",
+        "@fontsource/archivo",
         "@fontsource/cal-sans",
         "@fontsource/ibm-plex-mono",
         "@fontsource/newsreader",
