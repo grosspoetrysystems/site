@@ -7,19 +7,31 @@ import { ClientRouter } from "astro:transitions";
 import { GRID_PATHS } from "../../../src/components/mark-grid";
 import { PENDING, PRODUCTS } from "../../../src/lib/catalogue";
 import { PALETTE_STORAGE_KEY, PALETTES } from "../../../src/lib/palette";
-import { shareMeta } from "../../../src/lib/share";
+import { NAME, SITE, TAGLINE, shareMeta } from "../../../src/lib/share";
 import { LINK } from "../lib/link";
 
 interface Props {
   title: string;
   description?: string;
   published?: Date;
+  mdPath?: string;
   image: string;
 }
 
-const { title, description, published, image } = Astro.props;
+const { title, description, published, mdPath, image } = Astro.props;
 const path = Astro.url.pathname;
 const share = shareMeta({ title, description, path, published, image });
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description: description ?? TAGLINE,
+  datePublished: published?.toISOString(),
+  mainEntityOfPage: share.url,
+  image: new URL(image, SITE).href,
+  author: { "@type": "Organization", name: NAME, url: SITE },
+  publisher: { "@type": "Organization", name: NAME, url: SITE },
+};
 const restorePalette = `try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
 const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, label: p.name })), { href: "/writing/", label: "Writing" }];
 ---
@@ -33,6 +45,8 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
     {share.meta.map((m) => ("name" in m ? <meta name={m.name} content={m.content} /> : <meta property={m.property} content={m.content} />))}
     <link rel="canonical" href={share.url} />
     <link rel="alternate" type="application/rss+xml" title="Writing" href="/writing/rss.xml" />
+    {mdPath && <link rel="alternate" type="text/markdown" href={mdPath} />}
+    {published && <script type="application/ld+json" set:html={JSON.stringify(article)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline set:html={restorePalette} />
     <ClientRouter />

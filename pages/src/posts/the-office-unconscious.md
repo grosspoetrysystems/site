@@ -1,6 +1,7 @@
 ---
 title: The Office Acquires a New Unconscious
 date: 2026-10-26
+description: The office is growing an unconscious, and it lives in Markdown files that only the machines read. Best to look now, while it is still strange.
 ---
 
 ## The room

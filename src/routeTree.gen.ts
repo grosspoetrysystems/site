@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogueDotjsonRouteImport } from './routes/catalogue[.]json'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,11 +29,6 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
   id: '/.well-known/api-catalog',
   path: '/.well-known/api-catalog',
@@ -45,14 +39,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogue.json': typeof CatalogueDotjsonRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogue.json': typeof CatalogueDotjsonRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
 }
 export interface FileRoutesById {
@@ -60,30 +52,18 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/catalogue.json': typeof CatalogueDotjsonRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/catalogue.json'
-    | '/llms.txt'
-    | '/sitemap.xml'
-    | '/.well-known/api-catalog'
+  fullPaths: '/' | '/catalogue.json' | '/llms.txt' | '/.well-known/api-catalog'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/catalogue.json'
-    | '/llms.txt'
-    | '/sitemap.xml'
-    | '/.well-known/api-catalog'
+  to: '/' | '/catalogue.json' | '/llms.txt' | '/.well-known/api-catalog'
   id:
     | '__root__'
     | '/'
     | '/catalogue.json'
     | '/llms.txt'
-    | '/sitemap.xml'
     | '/.well-known/api-catalog'
   fileRoutesById: FileRoutesById
 }
@@ -91,7 +71,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogueDotjsonRoute: typeof CatalogueDotjsonRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
 }
 
@@ -118,13 +97,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/.well-known/api-catalog': {
       id: '/.well-known/api-catalog'
       path: '/.well-known/api-catalog'
@@ -139,7 +111,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogueDotjsonRoute: CatalogueDotjsonRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
 }
 export const routeTree = rootRouteImport

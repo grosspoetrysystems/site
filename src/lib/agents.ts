@@ -40,6 +40,7 @@ export const llmsTxt = () =>
     "",
     `- Catalogue as JSON: ${SITE}/catalogue.json`,
     `- OpenAPI description: ${SITE}/openapi.json`,
+    `- Writing: ${SITE}/writing/`,
     `- Writing (RSS): ${SITE}/writing/rss.xml`,
     "",
   ].join("\n");
@@ -71,13 +72,6 @@ export const catalogueJson = () => ({
     source: p.source ?? null,
   })),
 });
-
-export const sitemapXml = (lastmod: string) =>
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}/</loc><lastmod>${lastmod}</lastmod></url>
-</urlset>
-`;
 
 /** schema.org description of the studio and its catalogue. The publisher is the organisation, never a person. */
 export const jsonLd = (dateModified: string) => {

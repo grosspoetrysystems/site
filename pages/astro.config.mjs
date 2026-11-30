@@ -8,7 +8,8 @@ import { SITE } from "../src/lib/share.ts";
 export default defineConfig({
   site: SITE,
   trailingSlash: "always",
-  integrations: [sitemap()],
+  // The home page is a TanStack route, so Astro does not know it.
+  integrations: [sitemap({ customPages: [`${SITE}/`], lastmod: new Date() })],
   // Code blocks inherit the palette instead of a fixed Shiki theme.
   markdown: { syntaxHighlight: false },
   // Same names as the home build's assets, so shared fonts are one file and one cache entry.

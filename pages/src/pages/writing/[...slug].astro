@@ -18,6 +18,7 @@ const { Content } = await render(post);
   title={post.data.title}
   description={post.data.description}
   published={post.data.date}
+  mdPath={`/writing/${post.id}.md`}
   image={`/og/writing/${post.id}.png`}
 >
   <article class="prose">

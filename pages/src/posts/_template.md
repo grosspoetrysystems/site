@@ -3,7 +3,7 @@
 # The filename becomes the URL: /writing/field-notes/
 title: Post title
 date: 2026-01-01
-description: One line for the index, RSS and search results. Optional.
+description: One line for the index, RSS and search results. Required.
 draft: true # remove or set false to publish
 ---
 
