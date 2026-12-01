@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 
+import { NAME } from "../../../../src/lib/share";
 import Page from "../../layouts/page.astro";
 import { isoDate, publishedPosts } from "../../lib/posts";
 
@@ -23,7 +24,7 @@ const { Content } = await render(post);
 >
   <article class="prose">
     <h1>{post.data.title}</h1>
-    <p><time class="font-mono text-xs" datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time></p>
+    <p class="font-mono text-xs"><time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time> · {NAME}</p>
     <Content />
   </article>
 </Page>
