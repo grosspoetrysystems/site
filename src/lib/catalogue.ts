@@ -1,8 +1,11 @@
-/** A photo from the wall, assigned to one project. Placement is a percentage of the column. */
+/** A photo from the wall, shown as a halftone and assigned to one project. Placement is a percentage of the column. */
 export interface Picture {
   /** File in public/wall, without extension. */
   slug: string;
+  /** Its Wikimedia Commons file name. */
   title: string;
+  /** Commons file page: author and licence (all CC0 or public domain). */
+  source: string;
   width: number;
   height: number;
   span: number;
@@ -60,10 +63,12 @@ export const PRODUCTS: readonly Product[] = [
     llms: "https://poolboy.sh/docs/llms.txt",
     graph: "https://poolboy.sh/docs/graph.json",
     picture: {
-      slug: "text-painting-maine",
-      title: "text painting · (Maine, black flies)",
-      width: 1372,
-      height: 1820,
+      slug: "mirror-basin",
+      title: "20180920Spiegelbassin Schwetzingen12.jpg",
+      source:
+        "https://commons.wikimedia.org/wiki/File:20180920Spiegelbassin_Schwetzingen12.jpg",
+      width: 1200,
+      height: 900,
       span: 62,
       offset: 6,
     },
@@ -85,10 +90,13 @@ export const PRODUCTS: readonly Product[] = [
     llms: `${pages("helicopter")}llms.txt`,
     graph: `${pages("helicopter")}graph.json`,
     picture: {
-      slug: "roundabout-fire",
-      title: "roundabout on fire",
-      width: 1080,
-      height: 1080,
+      slug: "hedge-doorway",
+      title:
+        "Marblehead Massachusetts house with hedge doorway on peninsula.JPG",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_house_with_hedge_doorway_on_peninsula.JPG",
+      width: 1200,
+      height: 695,
       span: 78,
       offset: 0,
     },
@@ -105,10 +113,12 @@ export const PRODUCTS: readonly Product[] = [
     license: "MIT",
     links: [{ label: "source", href: repo("vernacular") }],
     picture: {
-      slug: "building-blankets",
-      title: "anon. · building under blankets",
-      width: 1080,
-      height: 1439,
+      slug: "narrow-lane",
+      title: "Schmale Gasse im Wohngebiet.jpg",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Schmale_Gasse_im_Wohngebiet.jpg",
+      width: 1200,
+      height: 1546,
       span: 52,
       offset: 40,
     },
@@ -129,10 +139,11 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: "https://oompf.run/llms.txt",
     picture: {
-      slug: "leatherhead",
-      title: "Leatherhead · McFarlane",
-      width: 1600,
-      height: 1600,
+      slug: "cloud-shrubs",
+      title: "Topiary London02.JPG",
+      source: "https://commons.wikimedia.org/wiki/File:Topiary_London02.JPG",
+      width: 1200,
+      height: 796,
       span: 70,
       offset: 8,
     },
@@ -155,10 +166,11 @@ export const PRODUCTS: readonly Product[] = [
     llms: `${pages("crooked-pattern")}llms.txt`,
     graph: `${pages("crooked-pattern")}graph.json`,
     picture: {
-      slug: "bargello-eye-wave",
-      title: "bargello · eye / wave",
+      slug: "hollow-hedge",
+      title: "Thuja220118.jpg",
+      source: "https://commons.wikimedia.org/wiki/File:Thuja220118.jpg",
       width: 1200,
-      height: 1200,
+      height: 1432,
       span: 58,
       offset: 34,
     },
@@ -174,10 +186,12 @@ export const PENDING: readonly PendingProduct[] = [
       "A personal cognition layer on a Markdown vault. Local-first, with an audience of one.",
     source: repo("sea-noise"),
     picture: {
-      slug: "flavin-orange-room",
-      title: "Flavin · the orange room",
-      width: 1412,
-      height: 1816,
+      slug: "hedge-waves",
+      title: "Tasmazia and Lower Crackpot.jpg",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Tasmazia_and_Lower_Crackpot.jpg",
+      width: 1200,
+      height: 900,
       span: 56,
       offset: 4,
     },
@@ -189,10 +203,12 @@ export const PENDING: readonly PendingProduct[] = [
     summary:
       "Your .env holds pointers instead of secrets. Plaintext exists only at the point of use, inside a governed execution sandbox.",
     picture: {
-      slug: "dead-neon",
-      title: "dead neon · full daylight",
-      width: 1338,
-      height: 1830,
+      slug: "hedge-dog",
+      title: "كلاب في التجمع الأول 22.jpg",
+      source:
+        "https://commons.wikimedia.org/wiki/File:%D9%83%D9%84%D8%A7%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9_%D8%A7%D9%84%D8%A3%D9%88%D9%84_22.jpg",
+      width: 1200,
+      height: 720,
       span: 64,
       offset: 30,
     },
@@ -203,10 +219,12 @@ export const PENDING: readonly PendingProduct[] = [
     name: "Steel Cars",
     summary: "A composable single-agent runtime. Unpainted on purpose.",
     picture: {
-      slug: "tricycle-rain",
-      title: "anon. · tricycle, rain, gold hour",
-      width: 1336,
-      height: 892,
+      slug: "box-cubes",
+      title: "GOCZAŁKOWICE ZDRÓJ, AB. 073.JPG",
+      source:
+        "https://commons.wikimedia.org/wiki/File:GOCZA%C5%81KOWICE_ZDR%C3%93J,_AB._073.JPG",
+      width: 1067,
+      height: 800,
       span: 70,
       offset: 24,
     },
