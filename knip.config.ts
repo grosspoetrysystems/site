@@ -13,13 +13,18 @@ const config: KnipConfig = {
         "tw-animate-css",
         "shadcn",
         "@fontsource/archivo",
-        "@fontsource/courier-prime",
+        "@fontsource/cal-sans",
+        "@fontsource/ibm-plex-mono",
         "@fontsource/newsreader",
       ],
     },
     // Font files are read by path in the share-card endpoint.
     pages: {
-      ignoreDependencies: ["@fontsource/archivo", "@fontsource/courier-prime"],
+      ignoreDependencies: [
+        "@fontsource/archivo",
+        "@fontsource/cal-sans",
+        "@fontsource/ibm-plex-mono",
+      ],
     },
   },
 };

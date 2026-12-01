@@ -102,7 +102,7 @@ export const GET: APIRoute = async ({ props }) => {
               label
                 ? div(
                     {
-                      fontFamily: "Courier Prime",
+                      fontFamily: "IBM Plex Mono",
                       fontSize: 24,
                       letterSpacing: 3,
                       textTransform: "uppercase",
@@ -112,7 +112,7 @@ export const GET: APIRoute = async ({ props }) => {
                 : null,
               div(
                 {
-                  fontWeight: 900,
+                  fontFamily: "Cal Sans",
                   fontSize: titleSize,
                   lineHeight: 0.95,
                   letterSpacing: -2,
@@ -144,7 +144,7 @@ export const GET: APIRoute = async ({ props }) => {
             div({}, footer),
             div(
               {
-                fontFamily: "Courier Prime",
+                fontFamily: "IBM Plex Mono",
                 fontSize: 22,
                 letterSpacing: 3,
                 textTransform: "uppercase",
@@ -165,14 +165,14 @@ export const GET: APIRoute = async ({ props }) => {
           weight: 400,
         },
         {
-          name: "Archivo",
-          data: await font("archivo/files/archivo-latin-900-normal.woff"),
-          weight: 900,
+          name: "Cal Sans",
+          data: await font("cal-sans/files/cal-sans-latin-400-normal.woff"),
+          weight: 400,
         },
         {
-          name: "Courier Prime",
+          name: "IBM Plex Mono",
           data: await font(
-            "courier-prime/files/courier-prime-latin-400-normal.woff"
+            "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff"
           ),
           weight: 400,
         },
