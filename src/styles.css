@@ -78,13 +78,16 @@
   }
 }
 
-/* How wall photos sit on the ground: light ink on cobalt screens, dark ink everywhere else multiplies. */
+/* Halftone dots stand for the photo's dark areas, so they take whichever palette colour is darker:
+   ground on cobalt (light ink), ink everywhere else. */
 :root {
-  --blend: screen;
+  --halftone-paper: var(--gps-color-ink);
+  --halftone-dots: var(--gps-color-ground);
 }
 
 [data-palette]:not([data-palette="cobalt"]) {
-  --blend: multiply;
+  --halftone-paper: var(--gps-color-ground);
+  --halftone-dots: var(--gps-color-ink);
 }
 
 @theme inline {
@@ -237,13 +240,34 @@
   }
 }
 
+@utility wall-halftone {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  background: var(--halftone-paper);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--halftone-dots);
+    -webkit-mask: var(--dots) center / 100% 100% no-repeat;
+    mask: var(--dots) center / 100% 100% no-repeat;
+  }
+}
+
 @utility wall-photo {
-  filter: grayscale(1) contrast(1.06);
-  mix-blend-mode: var(--blend);
-  transition: filter 0.45s ease;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 
   .group:hover & {
-    filter: none;
-    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }

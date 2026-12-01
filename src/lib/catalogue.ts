@@ -1,14 +1,3 @@
-/** A photo from the wall, assigned to one project. Placement is a percentage of the column. */
-export interface Picture {
-  /** File in public/wall, without extension. */
-  slug: string;
-  title: string;
-  width: number;
-  height: number;
-  span: number;
-  offset: number;
-}
-
 export interface Product {
   id: string;
   /** The project's own Poolboy corpus manifest, when it publishes one. */
@@ -20,7 +9,6 @@ export interface Product {
   llms?: string;
   name: string;
   number: string;
-  picture: Picture;
   summary: string;
   version: string;
 }
@@ -31,7 +19,6 @@ export interface PendingProduct {
   id: string;
   kind: string;
   name: string;
-  picture: Picture;
   source?: string;
   summary: string;
 }
@@ -59,14 +46,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: "https://poolboy.sh/docs/llms.txt",
     graph: "https://poolboy.sh/docs/graph.json",
-    picture: {
-      slug: "text-painting-maine",
-      title: "text painting · (Maine, black flies)",
-      width: 1372,
-      height: 1820,
-      span: 62,
-      offset: 6,
-    },
   },
   {
     id: "helicopter",
@@ -84,14 +63,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: `${pages("helicopter")}llms.txt`,
     graph: `${pages("helicopter")}graph.json`,
-    picture: {
-      slug: "roundabout-fire",
-      title: "roundabout on fire",
-      width: 1080,
-      height: 1080,
-      span: 78,
-      offset: 0,
-    },
   },
   {
     id: "vernacular",
@@ -104,14 +75,6 @@ export const PRODUCTS: readonly Product[] = [
     version: "v0.3.0",
     license: "MIT",
     links: [{ label: "source", href: repo("vernacular") }],
-    picture: {
-      slug: "building-blankets",
-      title: "anon. · building under blankets",
-      width: 1080,
-      height: 1439,
-      span: 52,
-      offset: 40,
-    },
   },
   {
     id: "oompf",
@@ -128,14 +91,6 @@ export const PRODUCTS: readonly Product[] = [
       { label: "source", href: repo("oompf") },
     ],
     llms: "https://oompf.run/llms.txt",
-    picture: {
-      slug: "leatherhead",
-      title: "Leatherhead · McFarlane",
-      width: 1600,
-      height: 1600,
-      span: 70,
-      offset: 8,
-    },
   },
   {
     id: "crooked-pattern",
@@ -154,14 +109,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: `${pages("crooked-pattern")}llms.txt`,
     graph: `${pages("crooked-pattern")}graph.json`,
-    picture: {
-      slug: "bargello-eye-wave",
-      title: "bargello · eye / wave",
-      width: 1200,
-      height: 1200,
-      span: 58,
-      offset: 34,
-    },
   },
 ];
 
@@ -173,14 +120,6 @@ export const PENDING: readonly PendingProduct[] = [
     summary:
       "A personal cognition layer on a Markdown vault. Local-first, with an audience of one.",
     source: repo("sea-noise"),
-    picture: {
-      slug: "flavin-orange-room",
-      title: "Flavin · the orange room",
-      width: 1412,
-      height: 1816,
-      span: 56,
-      offset: 4,
-    },
   },
   {
     id: "dummy",
@@ -188,27 +127,11 @@ export const PENDING: readonly PendingProduct[] = [
     name: "Dummy",
     summary:
       "Your .env holds pointers instead of secrets. Plaintext exists only at the point of use, inside a governed execution sandbox.",
-    picture: {
-      slug: "dead-neon",
-      title: "dead neon · full daylight",
-      width: 1338,
-      height: 1830,
-      span: 64,
-      offset: 30,
-    },
   },
   {
     id: "steel-cars",
     kind: "Harness",
     name: "Steel Cars",
     summary: "A composable single-agent runtime. Unpainted on purpose.",
-    picture: {
-      slug: "tricycle-rain",
-      title: "anon. · tricycle, rain, gold hour",
-      width: 1336,
-      height: 892,
-      span: 70,
-      offset: 24,
-    },
   },
 ];
