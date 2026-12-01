@@ -2,8 +2,21 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { ExternalLink } from "@/components/external-link";
 import { InstallCommand } from "@/components/install-command";
-import type { Picture } from "@/lib/catalogue";
 import { PENDING, PRODUCTS } from "@/lib/catalogue";
+import type { Picture } from "@/lib/wall";
+import { WALL } from "@/lib/wall";
+
+// Where each pin sits, as a percentage of the column; repeats after the last.
+const LAYOUT = [
+  { span: 62, offset: 6 },
+  { span: 78, offset: 0 },
+  { span: 52, offset: 40 },
+  { span: 70, offset: 8 },
+  { span: 58, offset: 34 },
+  { span: 56, offset: 4 },
+  { span: 64, offset: 30 },
+  { span: 70, offset: 24 },
+] as const;
 
 // A halftone in the palette's colours; the photo itself shows on hover.
 const Photo = ({ picture, badge }: { picture: Picture; badge: string }) => (
@@ -11,7 +24,7 @@ const Photo = ({ picture, badge }: { picture: Picture; badge: string }) => (
     className="wall-halftone"
     style={
       {
-        "--dots": `url("/wall/${picture.slug}-dots.svg")`,
+        "--dots": `url("/wall/${picture.id}-dots.svg")`,
         "--ratio": `${picture.width} / ${picture.height}`,
       } as CSSProperties
     }
@@ -22,7 +35,7 @@ const Photo = ({ picture, badge }: { picture: Picture; badge: string }) => (
       decoding="async"
       height={picture.height}
       loading="lazy"
-      src={`/wall/${picture.slug}.webp`}
+      src={`/wall/${picture.id}.webp`}
       width={picture.width}
     />
     <span className="bg-foreground text-background absolute right-0 bottom-0 px-2.5 py-1.5 font-mono text-xs">
@@ -35,7 +48,7 @@ const Pin = ({
   id,
   badge,
   name,
-  picture,
+  index,
   summary,
   href,
   children,
@@ -43,11 +56,15 @@ const Pin = ({
   id: string;
   badge: string;
   name: string;
-  picture: Picture;
+  /** Position on the wall: picks the picture and the layout. */
+  index: number;
   summary: string;
   href?: string;
   children: ReactNode;
 }) => {
+  // wall.test.ts keeps WALL longer than the catalogue.
+  const picture = WALL[index] as Picture;
+  const layout = LAYOUT[index % LAYOUT.length] as (typeof LAYOUT)[number];
   const external = href !== undefined && !href.startsWith("/");
   return (
     <article
@@ -55,8 +72,8 @@ const Pin = ({
       id={id}
       style={
         {
-          "--span": `${picture.span}%`,
-          "--offset": `${picture.offset}%`,
+          "--span": `${layout.span}%`,
+          "--offset": `${layout.offset}%`,
         } as CSSProperties
       }
     >
@@ -101,13 +118,13 @@ const Pin = ({
 
 export const Wall = () => (
   <div className="px-gutter pb-12">
-    {PRODUCTS.map((p) => (
+    {PRODUCTS.map((p, i) => (
       <Pin
         badge={p.number}
         id={p.id}
         key={p.id}
         name={p.name}
-        picture={p.picture}
+        index={i}
         href={`/${p.id}/`}
         summary={p.summary}
       >
@@ -123,14 +140,14 @@ export const Wall = () => (
         </div>
       </Pin>
     ))}
-    {PENDING.map((p) => (
+    {PENDING.map((p, i) => (
       <Pin
         badge="Pending"
         href={`/${p.id}/`}
         id={p.id}
         key={p.id}
         name={p.name}
-        picture={p.picture}
+        index={PRODUCTS.length + i}
         summary={p.summary}
       >
         <div className="label">

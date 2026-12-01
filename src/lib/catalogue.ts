@@ -1,17 +1,3 @@
-/** A photo from the wall, shown as a halftone and assigned to one project. Placement is a percentage of the column. */
-export interface Picture {
-  /** File in public/wall, without extension. */
-  slug: string;
-  /** Its Wikimedia Commons file name. */
-  title: string;
-  /** Commons file page: author and licence (all CC0 or public domain). */
-  source: string;
-  width: number;
-  height: number;
-  span: number;
-  offset: number;
-}
-
 export interface Product {
   id: string;
   /** The project's own Poolboy corpus manifest, when it publishes one. */
@@ -23,7 +9,6 @@ export interface Product {
   llms?: string;
   name: string;
   number: string;
-  picture: Picture;
   summary: string;
   version: string;
 }
@@ -34,7 +19,6 @@ export interface PendingProduct {
   id: string;
   kind: string;
   name: string;
-  picture: Picture;
   source?: string;
   summary: string;
 }
@@ -62,16 +46,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: "https://poolboy.sh/docs/llms.txt",
     graph: "https://poolboy.sh/docs/graph.json",
-    picture: {
-      slug: "mirror-basin",
-      title: "20180920Spiegelbassin Schwetzingen12.jpg",
-      source:
-        "https://commons.wikimedia.org/wiki/File:20180920Spiegelbassin_Schwetzingen12.jpg",
-      width: 1200,
-      height: 900,
-      span: 62,
-      offset: 6,
-    },
   },
   {
     id: "helicopter",
@@ -89,17 +63,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: `${pages("helicopter")}llms.txt`,
     graph: `${pages("helicopter")}graph.json`,
-    picture: {
-      slug: "hedge-doorway",
-      title:
-        "Marblehead Massachusetts house with hedge doorway on peninsula.JPG",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_house_with_hedge_doorway_on_peninsula.JPG",
-      width: 1200,
-      height: 695,
-      span: 78,
-      offset: 0,
-    },
   },
   {
     id: "vernacular",
@@ -112,16 +75,6 @@ export const PRODUCTS: readonly Product[] = [
     version: "v0.3.0",
     license: "MIT",
     links: [{ label: "source", href: repo("vernacular") }],
-    picture: {
-      slug: "narrow-lane",
-      title: "Schmale Gasse im Wohngebiet.jpg",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Schmale_Gasse_im_Wohngebiet.jpg",
-      width: 1200,
-      height: 1546,
-      span: 52,
-      offset: 40,
-    },
   },
   {
     id: "oompf",
@@ -138,15 +91,6 @@ export const PRODUCTS: readonly Product[] = [
       { label: "source", href: repo("oompf") },
     ],
     llms: "https://oompf.run/llms.txt",
-    picture: {
-      slug: "cloud-shrubs",
-      title: "Topiary London02.JPG",
-      source: "https://commons.wikimedia.org/wiki/File:Topiary_London02.JPG",
-      width: 1200,
-      height: 796,
-      span: 70,
-      offset: 8,
-    },
   },
   {
     id: "crooked-pattern",
@@ -165,15 +109,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     llms: `${pages("crooked-pattern")}llms.txt`,
     graph: `${pages("crooked-pattern")}graph.json`,
-    picture: {
-      slug: "hollow-hedge",
-      title: "Thuja220118.jpg",
-      source: "https://commons.wikimedia.org/wiki/File:Thuja220118.jpg",
-      width: 1200,
-      height: 1432,
-      span: 58,
-      offset: 34,
-    },
   },
 ];
 
@@ -185,16 +120,6 @@ export const PENDING: readonly PendingProduct[] = [
     summary:
       "A personal cognition layer on a Markdown vault. Local-first, with an audience of one.",
     source: repo("sea-noise"),
-    picture: {
-      slug: "hedge-waves",
-      title: "Tasmazia and Lower Crackpot.jpg",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Tasmazia_and_Lower_Crackpot.jpg",
-      width: 1200,
-      height: 900,
-      span: 56,
-      offset: 4,
-    },
   },
   {
     id: "dummy",
@@ -202,31 +127,11 @@ export const PENDING: readonly PendingProduct[] = [
     name: "Dummy",
     summary:
       "Your .env holds pointers instead of secrets. Plaintext exists only at the point of use, inside a governed execution sandbox.",
-    picture: {
-      slug: "hedge-dog",
-      title: "كلاب في التجمع الأول 22.jpg",
-      source:
-        "https://commons.wikimedia.org/wiki/File:%D9%83%D9%84%D8%A7%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9_%D8%A7%D9%84%D8%A3%D9%88%D9%84_22.jpg",
-      width: 1200,
-      height: 720,
-      span: 64,
-      offset: 30,
-    },
   },
   {
     id: "steel-cars",
     kind: "Harness",
     name: "Steel Cars",
     summary: "A composable single-agent runtime. Unpainted on purpose.",
-    picture: {
-      slug: "box-cubes",
-      title: "GOCZAŁKOWICE ZDRÓJ, AB. 073.JPG",
-      source:
-        "https://commons.wikimedia.org/wiki/File:GOCZA%C5%81KOWICE_ZDR%C3%93J,_AB._073.JPG",
-      width: 1067,
-      height: 800,
-      span: 70,
-      offset: 24,
-    },
   },
 ];
