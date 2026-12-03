@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { Artwork } from "@/components/artwork";
 import { ExternalLink } from "@/components/external-link";
 import { InstallCommand } from "@/components/install-command";
 import { PENDING, PRODUCTS } from "@/lib/catalogue";
-import type { Picture } from "@/lib/wall";
-import { WALL } from "@/lib/wall";
 
 // Where each pin sits, as a percentage of the column; repeats after the last.
 const LAYOUT = [
@@ -18,26 +17,10 @@ const LAYOUT = [
   { span: 70, offset: 24 },
 ] as const;
 
-// A halftone in the palette's colours; the photo itself shows on hover.
-const Photo = ({ picture, badge }: { picture: Picture; badge: string }) => (
-  <div
-    className="wall-halftone"
-    style={
-      {
-        "--dots": `url("/wall/${picture.id}-dots.svg")`,
-        "--ratio": `${picture.width} / ${picture.height}`,
-      } as CSSProperties
-    }
-  >
-    <img
-      alt=""
-      className="wall-photo"
-      decoding="async"
-      height={picture.height}
-      loading="lazy"
-      src={`/wall/${picture.id}.webp`}
-      width={picture.width}
-    />
+// Generated art in the palette's colours, from the project's id.
+const Photo = ({ id, badge }: { id: string; badge: string }) => (
+  <div className="relative">
+    <Artwork id={id} />
     <span className="bg-foreground text-background absolute right-0 bottom-0 px-2.5 py-1.5 font-mono text-xs">
       {badge}
     </span>
@@ -56,14 +39,12 @@ const Pin = ({
   id: string;
   badge: string;
   name: string;
-  /** Position on the wall: picks the picture and the layout. */
+  /** Position on the wall: picks the layout. */
   index: number;
   summary: string;
   href?: string;
   children: ReactNode;
 }) => {
-  // wall.test.ts keeps WALL longer than the catalogue.
-  const picture = WALL[index] as Picture;
   const layout = LAYOUT[index % LAYOUT.length] as (typeof LAYOUT)[number];
   const external = href !== undefined && !href.startsWith("/");
   return (
@@ -77,7 +58,7 @@ const Pin = ({
         } as CSSProperties
       }
     >
-      {/* The photo repeats the heading's link for pointer users; keyboard and screen readers get the heading. */}
+      {/* The picture repeats the heading's link for pointer users; keyboard and screen readers get the heading. */}
       {href ? (
         <a
           aria-hidden="true"
@@ -87,11 +68,11 @@ const Pin = ({
           tabIndex={-1}
           target={external ? "_blank" : undefined}
         >
-          <Photo badge={badge} picture={picture} />
+          <Photo badge={badge} id={id} />
         </a>
       ) : (
         <div aria-hidden="true">
-          <Photo badge={badge} picture={picture} />
+          <Photo badge={badge} id={id} />
         </div>
       )}
       <div className="rule-b pt-4 pb-5">

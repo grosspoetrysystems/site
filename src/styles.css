@@ -240,6 +240,27 @@
   }
 }
 
+/* Wall art stamps itself along its path once in view. Without scripts, or with reduced motion,
+   the finished picture shows straight away. */
+@utility art-draw {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    & use {
+      opacity: 0;
+    }
+
+    &[data-drawn] use {
+      /* Overlapping fades, so the trace grows smoothly instead of ticking. */
+      animation: stamp-in 0.6s ease-out calc(var(--t) * 3.6s) both;
+    }
+  }
+}
+
+@keyframes stamp-in {
+  to {
+    opacity: 1;
+  }
+}
+
 @utility wall-halftone {
   position: relative;
   aspect-ratio: var(--ratio);
