@@ -425,7 +425,11 @@ const BUILD: Record<Family, (r: () => number) => Part[]> = {
         );
       }
     }
-    return [{ d: d.join(""), tone: "ink" }];
+    return [
+      { d: d.join(""), tone: "ink" },
+      // Edge scaled to the grid, so it never hollows out the smallest dots.
+      { d: d.join(""), tone: "ground", line: s * 0.08 },
+    ];
   },
   arch: (r) => {
     const k = 2 + Math.floor(r() * 3);
