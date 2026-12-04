@@ -186,6 +186,45 @@
   padding-bottom: calc(--spacing(8) + env(safe-area-inset-bottom, 0px));
 }
 
+/* The page scrollbar is an ink bar drawn over the page (src/lib/scrollbar.ts), so it takes no width.
+   Mouse and trackpad only: touch keeps its native overlay, and forced colours keep the system bar. */
+@media (pointer: fine) and (forced-colors: none) {
+  html[data-scrollbar] {
+    scrollbar-width: none;
+  }
+}
+
+@utility page-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  display: none;
+  width: --spacing(3);
+  background: var(--foreground);
+  border-radius: 9999px;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[data-active],
+  &:hover {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (pointer: fine) and (forced-colors: none) {
+    display: block;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 @utility wall-pin {
   width: var(--span);
   margin-left: var(--offset);

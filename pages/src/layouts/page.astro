@@ -7,6 +7,7 @@ import { ClientRouter } from "astro:transitions";
 import { GRID_PATHS } from "../../../src/components/mark-grid";
 import { PENDING, PRODUCTS } from "../../../src/lib/catalogue";
 import { PALETTE_STORAGE_KEY, PALETTES } from "../../../src/lib/palette";
+import { SCROLLBAR_SCRIPT } from "../../../src/lib/scrollbar";
 import { NAME, SITE, TAGLINE, shareMeta } from "../../../src/lib/share";
 import { LINK } from "../lib/link";
 
@@ -32,7 +33,7 @@ const article = {
   author: { "@type": "Organization", name: NAME, url: SITE },
   publisher: { "@type": "Organization", name: NAME, url: SITE },
 };
-const restorePalette = `try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
+const restorePalette = `document.documentElement.dataset.scrollbar="";try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
 const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, label: p.name })), { href: "/writing/", label: "Writing" }];
 ---
 
@@ -139,8 +140,20 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
       </a>
     </footer>
 
+    <div aria-hidden="true" class="page-scrollbar" hidden id="page-scrollbar"></div>
+    <script is:inline set:html={SCROLLBAR_SCRIPT} />
+
     <script>
       import { PALETTE_STORAGE_KEY, resolvePalette } from "../../../src/lib/palette";
+      import { mountScrollbar, thumbGeometry } from "../../../src/lib/scrollbar";
+
+      // A swap brings a new bar; mount it if the inline script didn't run again (mounting twice is a no-op).
+      document.addEventListener("astro:page-load", () => {
+        const thumb = document.querySelector<HTMLElement>("#page-scrollbar");
+        if (thumb) {
+          mountScrollbar(thumb, thumbGeometry);
+        }
+      });
 
       const trigger = document.querySelector<HTMLButtonElement>("#palette-trigger");
       const tray = document.querySelector<HTMLFieldSetElement>("#palette-tray");
@@ -183,6 +196,7 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
 
       // Pages swap without a reload: carry the palette onto the incoming document before it paints.
       document.addEventListener("astro:before-swap", (event) => {
+        event.newDocument.documentElement.dataset.scrollbar = "";
         event.newDocument.documentElement.dataset.palette = resolvePalette(
           localStorage.getItem(PALETTE_STORAGE_KEY)
         );

@@ -10,23 +10,40 @@ import type { ReactNode } from "react";
 import { MarkSprite } from "@/components/mark";
 import { jsonLd } from "@/lib/agents";
 import { PALETTE_STORAGE_KEY, PALETTES } from "@/lib/palette";
+import { SCROLLBAR_SCRIPT } from "@/lib/scrollbar";
 
 import appCss from "@/styles.css?url";
 
 // Prerendered at build, so this is the date the deployed page was last generated.
 const BUILT = new Date().toISOString().slice(0, 10);
 
-// Applies a saved palette before first paint so returning visitors don't see a flash of cobalt.
-const RESTORE_PALETTE = `try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
+// Before first paint: hide the native scrollbar for the drawn one (src/lib/scrollbar.ts), and apply a
+// saved palette so returning visitors don't see a flash of cobalt.
+const RESTORE_PALETTE = `document.documentElement.dataset.scrollbar="";try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
-  <html lang="en">
+  // The head script sets data-palette and data-scrollbar before React hydrates.
+  <html lang="en" suppressHydrationWarning>
     <head>
       <HeadContent />
     </head>
     <body>
       <MarkSprite />
       {children}
+      {/* The inline script draws the bar as the page parses, before hydration; React leaves both alone. */}
+      <div
+        aria-hidden="true"
+        className="page-scrollbar"
+        hidden
+        id="page-scrollbar"
+        suppressHydrationWarning
+      />
+      <script
+        // Server and client builds stringify the function differently; the server copy already ran.
+        suppressHydrationWarning
+        // eslint-disable-next-line react/no-danger -- our own constant, not user input.
+        dangerouslySetInnerHTML={{ __html: SCROLLBAR_SCRIPT }}
+      />
       <Scripts />
     </body>
   </html>
