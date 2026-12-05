@@ -78,11 +78,14 @@ const Home = () => (
             <Mark className="hidden size-45 flex-none xl:block" />
           </div>
           <hr className="rule-t m-0 border-0" />
-          <p className="text-lede px-gutter max-w-prose py-8 leading-snug">
-            {TAGLINE} A small catalogue of open-source tools for working with
-            agents. Tools building tools, each one built and maintained with the
-            others.
-          </p>
+          <div className="text-lede px-gutter flex max-w-prose flex-col gap-8 py-8 leading-snug">
+            <p className="m-0">{TAGLINE}</p>
+            <p className="m-0">
+              A small catalogue of open-source tools for working with agents.
+              Tools building tools, each one built and maintained with the
+              others.
+            </p>
+          </div>
         </header>
 
         <Section id="catalogue" title="Catalogue">
