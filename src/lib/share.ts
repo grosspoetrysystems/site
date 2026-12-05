@@ -2,8 +2,7 @@
 
 export const SITE = "https://grosspoetry.systems";
 export const NAME = "Gross Poetry Systems";
-export const TAGLINE =
-  "Control surfaces for uncertain machines: rigorous engineering and design for the probabilistic magic of intelligent systems.";
+export const TAGLINE = "Control surfaces for uncertain machines.";
 
 type Meta =
   | { name: string; content: string }
