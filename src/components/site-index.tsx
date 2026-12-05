@@ -36,10 +36,7 @@ export const SiteIndex = ({ onNavigate }: { onNavigate?: () => void }) => (
             href={`#${p.id}`}
             onClick={onNavigate}
           >
-            <span className="flex gap-3 font-mono text-xs">
-              <span>{p.number}</span>
-              <span>{p.kind}</span>
-            </span>
+            <span className="block font-mono text-xs">{p.number}</span>
             <span className="font-display block leading-tight font-bold">
               {p.name}
             </span>
