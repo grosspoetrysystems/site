@@ -8,7 +8,7 @@ import { GRID_PATHS } from "../../../src/components/mark-grid";
 import { PENDING, PRODUCTS } from "../../../src/lib/catalogue";
 import { DEFAULT_PALETTE, GROUNDS, PALETTE_STORAGE_KEY, PALETTES } from "../../../src/lib/palette";
 import { SCROLLBAR_SCRIPT } from "../../../src/lib/scrollbar";
-import { NAME, SITE, TAGLINE, shareMeta } from "../../../src/lib/share";
+import { DESCRIPTION, NAME, SITE, shareMeta } from "../../../src/lib/share";
 import { LINK } from "../lib/link";
 
 interface Props {
@@ -26,7 +26,7 @@ const article = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
-  description: description ?? TAGLINE,
+  description: description ?? DESCRIPTION,
   datePublished: published?.toISOString(),
   mainEntityOfPage: share.url,
   image: new URL(image, SITE).href,

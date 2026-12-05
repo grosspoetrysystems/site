@@ -1,11 +1,11 @@
 import { PENDING, PRODUCTS } from "@/lib/catalogue";
-import { NAME, SITE, TAGLINE } from "@/lib/share";
+import { DESCRIPTION, NAME, SITE } from "@/lib/share";
 
 export const llmsTxt = () =>
   [
     `# ${NAME}`,
     "",
-    `> ${TAGLINE}`,
+    `> ${DESCRIPTION}`,
     "",
     "A small catalogue of open-source tools for working with agents. Each project publishes its own documentation; follow its llms.txt for the full corpus.",
     "",
@@ -93,7 +93,7 @@ export const jsonLd = (dateModified: string) => {
         "@id": `${SITE}/#site`,
         url: SITE,
         name: NAME,
-        description: TAGLINE,
+        description: DESCRIPTION,
         image: `${SITE}/og/index.png`,
         publisher: { "@id": org["@id"] },
         dateModified,

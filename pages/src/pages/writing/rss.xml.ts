@@ -1,14 +1,14 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 
-import { NAME, TAGLINE } from "../../../../src/lib/share";
+import { DESCRIPTION, NAME } from "../../../../src/lib/share";
 import { publishedPosts } from "../../lib/posts";
 
 export const GET = async (context: APIContext) => {
   const posts = await publishedPosts();
   return rss({
     title: `${NAME} · Writing`,
-    description: TAGLINE,
+    description: DESCRIPTION,
     site: new URL("/writing/", context.site),
     items: posts.map((post) => ({
       title: post.data.title,

@@ -3,6 +3,8 @@
 export const SITE = "https://grosspoetry.systems";
 export const NAME = "Gross Poetry Systems";
 export const TAGLINE = "Control surfaces for uncertain machines.";
+/** For search results, link previews, feeds and agents: the tagline plus what the site holds. */
+export const DESCRIPTION = `${TAGLINE} A small catalogue of open-source tools for working with agents.`;
 
 type Meta =
   | { name: string; content: string }
@@ -11,7 +13,7 @@ type Meta =
 /** Every path's title, description, canonical URL and social share card. */
 export const shareMeta = ({
   title,
-  description = TAGLINE,
+  description = DESCRIPTION,
   path,
   published,
   image,

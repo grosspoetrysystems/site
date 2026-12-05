@@ -2,7 +2,7 @@
 # Runs after the Astro build, which empties pages/dist first.
 spec = "0.2"
 name = "Gross Poetry Systems"
-description = "Control surfaces for uncertain machines: rigorous engineering and design for the probabilistic magic of intelligent systems. The writing here sketches, loosely, what that might look like."
+description = "Control surfaces for uncertain machines. The writing here sketches, loosely, what that might look like."
 corpus = "pages/src/posts"
 output = "pages/dist/corpus"
 output_mode = "corpus"
