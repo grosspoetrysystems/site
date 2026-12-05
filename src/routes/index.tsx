@@ -51,6 +51,14 @@ const ArrowStamp = () => (
 
 const Home = () => (
   <>
+    {/* The wall comes first in tab order; this lets keyboard users jump past it. Desktop only:
+        phones reach the index through the header's Index button. */}
+    <a
+      className="bg-foreground text-background font-display sr-only z-50 no-underline focus:not-sr-only focus:fixed focus:top-4 focus:left-(--gutter) focus:px-3 focus:py-2 max-md:hidden"
+      href="#index"
+    >
+      Skip to index
+    </a>
     <MobileIndex />
     <FloatingMark />
     <div className="flex flex-col md:flex-row md:items-start">
@@ -99,7 +107,12 @@ const Home = () => (
         </footer>
       </main>
 
-      <aside className="rule-l sticky top-0 hidden h-screen w-75 flex-col pt-8 md:flex">
+      <aside
+        className="rule-l sticky top-0 hidden h-screen w-75 flex-col pt-8 outline-none md:flex"
+        id="index"
+        // Focusable from the skip link only, so Safari moves focus here too.
+        tabIndex={-1}
+      >
         <SiteIndex />
       </aside>
     </div>
