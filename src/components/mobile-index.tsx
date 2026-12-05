@@ -13,7 +13,7 @@ export const MobileIndex = () => {
       <a
         aria-label="Gross Poetry Systems"
         className="-m-3 p-3 no-underline"
-        href="#masthead"
+        href="#top"
       >
         <Mark className="block size-5" />
       </a>
