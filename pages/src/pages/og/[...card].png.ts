@@ -88,7 +88,7 @@ export const GET: APIRoute = async ({ props }) => {
         justifyContent: "space-between",
         background: GROUND,
         color: INK,
-        fontFamily: "Archivo",
+        fontFamily: "Newsreader",
       },
       [
         div(
@@ -160,8 +160,8 @@ export const GET: APIRoute = async ({ props }) => {
       height: 630,
       fonts: [
         {
-          name: "Archivo",
-          data: await font("archivo/files/archivo-latin-400-normal.woff"),
+          name: "Newsreader",
+          data: await font("newsreader/files/newsreader-latin-400-normal.woff"),
           weight: 400,
         },
         {

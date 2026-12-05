@@ -11,9 +11,6 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fontsource/archivo':
-        specifier: 5.3.0
-        version: 5.3.0
       '@fontsource/cal-sans':
         specifier: 5.3.0
         version: 5.3.0
@@ -126,14 +123,14 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.4
         version: 3.7.4
-      '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@fontsource/cal-sans':
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/ibm-plex-mono':
         specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/newsreader':
+        specifier: ^5.3.0
         version: 5.3.0
       '@resvg/resvg-js':
         specifier: ^2.6.2
@@ -147,18 +144,6 @@ importers:
       satori:
         specifier: ^0.62.0
         version: 0.62.0
-
-  writing:
-    dependencies:
-      '@astrojs/rss':
-        specifier: ^4.0.19
-        version: 4.0.19
-      '@astrojs/sitemap':
-        specifier: ^3.7.4
-        version: 3.7.4
-      astro:
-        specifier: ^7.4.0
-        version: 7.4.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
 packages:
 
@@ -878,9 +863,6 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
-
-  '@fontsource/archivo@5.3.0':
-    resolution: {integrity: sha512-5DIMgPVJRi62OqdOVoogCFxP73EkNM/E0YVTSDIQlDEJfDbxqZduwM/YoNZwC9Sx1CDgpKinqf8ckRY1QNIecw==}
 
   '@fontsource/cal-sans@5.3.0':
     resolution: {integrity: sha512-XKLenekRFhBqlHyWfGu/5Lz4hmFGIJUvINKW2UgEnmYMj1YL5Vg9PsMGJpGyo0fmUvvewEnZfgPHJEcweNeR5g==}
@@ -5753,8 +5735,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
-
-  '@fontsource/archivo@5.3.0': {}
 
   '@fontsource/cal-sans@5.3.0': {}
 

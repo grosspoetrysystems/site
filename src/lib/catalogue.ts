@@ -33,7 +33,7 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "poolboy",
     number: "GPS-0001",
-    kind: "Docs",
+    kind: "Documentation",
     name: "Poolboy",
     summary:
       "Maintain software documentation as portable Markdown, then compile it into a static corpus agents can query.",

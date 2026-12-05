@@ -101,9 +101,6 @@
     "display": {
       "$value": ["Cal Sans", "sans-serif"]
     },
-    "sans": {
-      "$value": ["Archivo", "sans-serif"]
-    },
     "mono": {
       "$value": ["IBM Plex Mono", "monospace"]
     },

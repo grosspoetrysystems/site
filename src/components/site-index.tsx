@@ -7,7 +7,6 @@ const ENTRIES = [
 
 const SECTIONS = [
   ["Catalogue", "#catalogue"],
-  ["About", "#about"],
   ["Contact", "#contact"],
   ["Writing", "/writing/"],
 ] as const;
@@ -37,8 +36,8 @@ export const SiteIndex = ({ onNavigate }: { onNavigate?: () => void }) => (
             href={`#${p.id}`}
             onClick={onNavigate}
           >
-            <span className="flex items-baseline gap-3 text-xs">
-              <span className="font-mono">{p.number}</span>
+            <span className="flex gap-3 font-mono text-xs">
+              <span>{p.number}</span>
               <span>{p.kind}</span>
             </span>
             <span className="font-display block leading-tight font-bold">

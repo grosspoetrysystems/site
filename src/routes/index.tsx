@@ -8,7 +8,7 @@ import { MobileIndex } from "@/components/mobile-index";
 import { PalettePicker } from "@/components/palette-picker";
 import { SiteIndex } from "@/components/site-index";
 import { Wall } from "@/components/wall";
-import { routeHead } from "@/lib/share";
+import { routeHead, TAGLINE } from "@/lib/share";
 
 const Section = ({
   id,
@@ -25,6 +25,28 @@ const Section = ({
     </h2>
     {children}
   </section>
+);
+
+// The mark's circle, line and triangle, drawn as an arrow; ink follows the link's hover inversion.
+const ArrowStamp = () => (
+  <svg
+    aria-hidden="true"
+    className="inline-block h-[0.55em] w-auto align-baseline"
+    fill="currentColor"
+    viewBox="0 0 140 60"
+  >
+    <circle cx="16" cy="30" r="13" />
+    <line
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="5"
+      x1="16"
+      x2="112"
+      y1="30"
+      y2="30"
+    />
+    <path d="M 104,9 L 136,30 L 104,51 Z" strokeLinejoin="round" />
+  </svg>
 );
 
 const Home = () => (
@@ -49,9 +71,9 @@ const Home = () => (
           </div>
           <hr className="rule-t m-0 border-0" />
           <p className="text-lede px-gutter max-w-prose py-8 leading-snug">
-            Control surfaces for uncertain machines. A small catalogue of
-            open-source tools for working with agents. Tools building tools,
-            each one built and maintained with the others.
+            {TAGLINE} A small catalogue of open-source tools for working with
+            agents. Tools building tools, each one built and maintained with the
+            others.
           </p>
         </header>
 
@@ -59,23 +81,16 @@ const Home = () => (
           <Wall />
         </Section>
 
-        <Section id="about" title="About">
-          <p className="text-notes px-gutter m-0 max-w-prose pb-12">
-            Rigorous engineering and design for the probabilistic magic of
-            intelligent systems.
-          </p>
-        </Section>
-
         <Section id="contact" title="Contact">
           <a
             className="font-display text-contact tracking-contact hover:bg-foreground hover:text-background mx-gutter mb-12 inline-block font-black no-underline"
             href="mailto:office@grosspoetry.systems"
           >
-            Write to us →
+            Write to us <ArrowStamp />
           </a>
         </Section>
 
-        <footer className="rule-t px-gutter meta pt-6 pb-20">
+        <footer className="rule-t px-gutter flex flex-col items-start gap-1 pt-6 pb-20 text-sm">
           <span>grosspoetry.systems</span>
           <ExternalLink href="https://github.com/grosspoetrysystems">
             github.com/grosspoetrysystems
