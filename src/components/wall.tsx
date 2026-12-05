@@ -110,11 +110,12 @@ export const Wall = () => (
         summary={p.summary}
       >
         <InstallCommand command={p.install} />
-        <div className="label mt-3">
-          {p.kind} · {p.version} · {p.license}
+        <div className="meta mt-3">
+          <span>{p.kind}</span>
+          <span>{p.version}</span>
+          <span>{p.license}</span>
           {p.links.map((l) => (
-            <span key={l.href}>
-              {" · "}
+            <span className="capitalize" key={l.href}>
               <ExternalLink href={l.href}>{l.label}</ExternalLink>
             </span>
           ))}
@@ -131,19 +132,11 @@ export const Wall = () => (
         index={PRODUCTS.length + i}
         summary={p.summary}
       >
-        <div className="label">
-          {p.kind}
-          {p.docs ? (
-            <>
-              {" · "}
-              <ExternalLink href={p.docs}>docs</ExternalLink>
-            </>
-          ) : null}
+        <div className="meta">
+          <span>{p.kind}</span>
+          {p.docs ? <ExternalLink href={p.docs}>Docs</ExternalLink> : null}
           {p.source ? (
-            <>
-              {" · "}
-              <ExternalLink href={p.source}>source</ExternalLink>
-            </>
+            <ExternalLink href={p.source}>Source</ExternalLink>
           ) : null}
         </div>
       </Pin>

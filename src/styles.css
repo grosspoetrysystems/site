@@ -153,8 +153,14 @@
   }
 }
 
+/* Controls only (copy, index, close): tracked caps on running labels read as template. */
 @utility label {
   @apply tracking-label font-mono text-xs uppercase;
+}
+
+/* A row of facts and links, spaced apart instead of joined with dots. */
+@utility meta {
+  @apply flex flex-wrap gap-x-4 gap-y-1 text-sm;
 }
 
 @utility rule-t {

@@ -16,8 +16,7 @@ const links = released
 ---
 
 <Page title={p.name} description={p.summary} image={`/og/${p.id}.png`}>
-  <p class="label m-0">{released ? released.number : "Pending"} · {p.kind}</p>
-  <h1 class="mt-2 mb-0 text-base font-bold">{p.name}</h1>
+  <h1 class="m-0 text-base font-bold">{p.name}</h1>
   <p class="mt-2 mb-4">{p.summary}</p>
   {
     released && (
@@ -35,17 +34,17 @@ const links = released
       </div>
     )
   }
-  {
-    (released || links.length > 0) && (
-      <ul class="mt-4 list-disc pl-5">
-        {released && <li>{released.version}</li>}
-        {released && <li>{released.license}</li>}
-        {links.map((l) => (
-          <li class:list={[{ capitalize: !l.label.includes(".") }]}>
-            <ExternalLink href={l.href}>{l.label}</ExternalLink>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  <div class="meta mt-4">
+    <span class="font-mono">{released ? released.number : "Pending"}</span>
+    <span>{p.kind}</span>
+    {released && <span>{released.version}</span>}
+    {released && <span>{released.license}</span>}
+  </div>
+  <div class="meta mt-2">
+    {links.map((l) => (
+      <span class:list={[{ capitalize: !l.label.includes(".") }]}>
+        <ExternalLink href={l.href}>{l.label}</ExternalLink>
+      </span>
+    ))}
+  </div>
 </Page>

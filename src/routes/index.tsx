@@ -75,12 +75,12 @@ const Home = () => (
           </a>
         </Section>
 
-        <footer className="rule-t px-gutter pt-6 pb-20 font-mono text-xs">
-          grosspoetry.systems ·{" "}
+        <footer className="rule-t px-gutter meta pt-6 pb-20">
+          <span>grosspoetry.systems</span>
           <ExternalLink href="https://github.com/grosspoetrysystems">
             github.com/grosspoetrysystems
-          </ExternalLink>{" "}
-          · Profoundly unfashionable since 2026
+          </ExternalLink>
+          <span>Profoundly unfashionable since 2026</span>
         </footer>
       </main>
 
