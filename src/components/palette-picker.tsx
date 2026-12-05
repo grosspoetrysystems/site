@@ -8,6 +8,7 @@ import {
   PALETTE_STORAGE_KEY,
   PALETTES,
   resolvePalette,
+  setThemeColor,
 } from "@/lib/palette";
 
 export const PalettePicker = () => {
@@ -23,6 +24,7 @@ export const PalettePicker = () => {
   const choose = useCallback((value: unknown) => {
     const palette = resolvePalette(String(value));
     document.documentElement.dataset.palette = palette;
+    setThemeColor(document, palette);
     localStorage.setItem(PALETTE_STORAGE_KEY, palette);
     setCurrent(palette);
   }, []);

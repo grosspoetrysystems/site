@@ -6,7 +6,7 @@ import { ClientRouter } from "astro:transitions";
 
 import { GRID_PATHS } from "../../../src/components/mark-grid";
 import { PENDING, PRODUCTS } from "../../../src/lib/catalogue";
-import { PALETTE_STORAGE_KEY, PALETTES } from "../../../src/lib/palette";
+import { DEFAULT_PALETTE, GROUNDS, PALETTE_STORAGE_KEY, PALETTES } from "../../../src/lib/palette";
 import { SCROLLBAR_SCRIPT } from "../../../src/lib/scrollbar";
 import { NAME, SITE, TAGLINE, shareMeta } from "../../../src/lib/share";
 import { LINK } from "../lib/link";
@@ -33,7 +33,7 @@ const article = {
   author: { "@type": "Organization", name: NAME, url: SITE },
   publisher: { "@type": "Organization", name: NAME, url: SITE },
 };
-const restorePalette = `document.documentElement.dataset.scrollbar="";try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
+const restorePalette = `document.documentElement.dataset.scrollbar="";try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1){document.documentElement.dataset.palette=p;document.querySelector('meta[name="theme-color"]').content=${JSON.stringify(GROUNDS)}[p]}}catch(e){}`;
 const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, label: p.name })), { href: "/writing/", label: "Writing" }];
 ---
 
@@ -42,6 +42,7 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={GROUNDS[DEFAULT_PALETTE]} />
     <title>{share.title}</title>
     {share.meta.map((m) => ("name" in m ? <meta name={m.name} content={m.content} /> : <meta property={m.property} content={m.content} />))}
     <link rel="canonical" href={share.url} />
@@ -144,7 +145,7 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
     <script is:inline set:html={SCROLLBAR_SCRIPT} />
 
     <script>
-      import { PALETTE_STORAGE_KEY, resolvePalette } from "../../../src/lib/palette";
+      import { PALETTE_STORAGE_KEY, resolvePalette, setThemeColor } from "../../../src/lib/palette";
       import { mountScrollbar, thumbGeometry } from "../../../src/lib/scrollbar";
 
       // A swap brings a new bar; mount it if the inline script didn't run again (mounting twice is a no-op).
@@ -179,6 +180,7 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
       tray?.addEventListener("change", (event) => {
         const palette = resolvePalette((event.target as HTMLInputElement).value);
         document.documentElement.dataset.palette = palette;
+        setThemeColor(document, palette);
         localStorage.setItem(PALETTE_STORAGE_KEY, palette);
       });
       document.addEventListener("keydown", (event) => {
@@ -197,9 +199,9 @@ const index = [...[...PRODUCTS, ...PENDING].map((p) => ({ href: `/${p.id}/`, lab
       // Pages swap without a reload: carry the palette onto the incoming document before it paints.
       document.addEventListener("astro:before-swap", (event) => {
         event.newDocument.documentElement.dataset.scrollbar = "";
-        event.newDocument.documentElement.dataset.palette = resolvePalette(
-          localStorage.getItem(PALETTE_STORAGE_KEY)
-        );
+        const palette = resolvePalette(localStorage.getItem(PALETTE_STORAGE_KEY));
+        event.newDocument.documentElement.dataset.palette = palette;
+        setThemeColor(event.newDocument, palette);
       });
 
       document.addEventListener("astro:page-load", () => {

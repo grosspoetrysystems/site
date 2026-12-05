@@ -132,6 +132,34 @@
     text-wrap: pretty;
   }
 
+  /* Phones: no grey tap flash or landscape text inflation; controls answer the tap at once
+     and long-press doesn't select their labels. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a,
+  button,
+  label {
+    touch-action: manipulation;
+  }
+
+  button {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Touch has no hover, so a press shows the hover's ink inversion instead
+     (the wall art links are hidden duplicates; the palette button keeps its own look). */
+  @media (hover: none) {
+    a:not([tabindex="-1"]):active,
+    button:not([aria-label="Change colours"]):active {
+      background: var(--foreground);
+      color: var(--background);
+    }
+  }
+
   body {
     /* Cal Sans has one weight; bold classes would otherwise be faked. */
     font-synthesis-weight: none;

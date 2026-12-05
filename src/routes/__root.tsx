@@ -9,7 +9,12 @@ import type { ReactNode } from "react";
 
 import { MarkSprite } from "@/components/mark";
 import { jsonLd } from "@/lib/agents";
-import { PALETTE_STORAGE_KEY, PALETTES } from "@/lib/palette";
+import {
+  DEFAULT_PALETTE,
+  GROUNDS,
+  PALETTE_STORAGE_KEY,
+  PALETTES,
+} from "@/lib/palette";
 import { SCROLLBAR_SCRIPT } from "@/lib/scrollbar";
 
 import appCss from "@/styles.css?url";
@@ -18,8 +23,9 @@ import appCss from "@/styles.css?url";
 const BUILT = new Date().toISOString().slice(0, 10);
 
 // Before first paint: hide the native scrollbar for the drawn one (src/lib/scrollbar.ts), and apply a
-// saved palette so returning visitors don't see a flash of cobalt.
-const RESTORE_PALETTE = `document.documentElement.dataset.scrollbar="";try{var p=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(p)>-1)document.documentElement.dataset.palette=p}catch(e){}`;
+// saved palette so returning visitors don't see a flash of cobalt. The script adds theme-color itself:
+// left to the router's head, hydration would add a second, cobalt one beside the restored palette's.
+const RESTORE_PALETTE = `document.documentElement.dataset.scrollbar="";var g=${JSON.stringify(GROUNDS)},p=${JSON.stringify(DEFAULT_PALETTE)};try{var s=localStorage.getItem(${JSON.stringify(PALETTE_STORAGE_KEY)});if(${JSON.stringify(PALETTES)}.indexOf(s)>-1){p=s;document.documentElement.dataset.palette=s}}catch(e){}var m=document.createElement("meta");m.name="theme-color";m.content=g[p];document.head.append(m)`;
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
   // The head script sets data-palette and data-scrollbar before React hydrates.
