@@ -4,4 +4,4 @@ import { LINK } from "../lib/link";
 const { href } = Astro.props as { href: string };
 ---
 
-<a class={LINK} href={href} rel="noopener noreferrer" target="_blank"><slot /><span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+<a class={LINK} href={href} rel="noopener noreferrer" target="_blank"><slot /><!-- U+FE0E forces text presentation; iOS otherwise draws ↗ as an emoji --><span aria-hidden="true">{" \u2197\uFE0E"}</span><span class="sr-only"> (opens in a new tab)</span></a>
