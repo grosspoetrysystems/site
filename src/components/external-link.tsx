@@ -19,7 +19,7 @@ export const ExternalLink = ({
     target="_blank"
   >
     {children}
-    {/* U+FE0E forces text presentation; iOS otherwise draws ↗ as an emoji */}
+    {/* U+FE0E forces text presentation; iOS otherwise draws the arrow as an emoji */}
     <span aria-hidden="true">{" \u2197\uFE0E"}</span>
     <span className="sr-only"> (opens in a new tab)</span>
   </a>
